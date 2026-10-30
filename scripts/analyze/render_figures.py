@@ -48,9 +48,10 @@ for i, distro in enumerate(('debian', 'fedora')):
     values = [counts[s] for s in states]
     data[distro] = dict(zip(states, values))
     bars = ax.barh(y + (i-.5)*.34, np.array(values)/2, height=.31,
-                   label=distro.title(), color=COLORS[i], hatch='' if i==0 else '///')
-    ax.bar_label(bars, labels=[str(v) for v in values], padding=4, fontsize=10)
-ax.set(yticks=y, yticklabels=labels, xlabel='Sample observations (%)', xlim=(0, 58))
+                   label=distro.title(), color=COLORS[i], hatch='' if i==0 else '///',
+                   edgecolor='white', linewidth=0)
+    ax.bar_label(bars, labels=[f'{v} ({v/2:.1f}%)' for v in values], padding=4, fontsize=9)
+ax.set(yticks=y, yticklabels=labels, xlabel='Share of 200 sampled observations (%)', xlim=(0, 62))
 ax.invert_yaxis(); ax.legend(loc='lower center', bbox_to_anchor=(.5, 1.01), ncol=2, frameon=False); ax.set_axisbelow(True); ax.grid(axis='x', alpha=.18)
 save(fig, 'scp_u_coverage', 'Four U states; unresolved cases account for nearly half of each sample. Raw n=200 per distribution.', data)
 
@@ -92,13 +93,48 @@ for p in projects:
     if a not in usable or b not in usable: continue
     paired[('both' if a==positive and b==positive else 'Debian only' if a==positive else 'Fedora only' if b==positive else 'neither')]+=1
 assert dict(paired)=={'both':17,'Debian only':4,'Fedora only':3,'neither':29}, (paired,list(sample),positive)
-fig,ax=plt.subplots(figsize=(7.1,2.75),layout='constrained')
-categories=['both','Debian only','Fedora only','neither']; counts=[paired[k] for k in categories]
-bars=ax.barh(np.arange(4),counts,color=['#454545',*COLORS,'#9A9A9A'],hatch=['','', '///', '...'])
-ax.bar_label(bars,labels=[f'{v}/53 ({100*v/53:.1f}%)' for v in counts],padding=5)
-ax.set(yticks=np.arange(4),yticklabels=['Both positive','Debian only positive','Fedora only positive','Neither positive'],
-       xlabel='Strict usable same-version pairs (count)',xlim=(0,38),xticks=[0,10,20,30])
-ax.invert_yaxis();ax.set_axisbelow(True);ax.grid(axis='x',alpha=.18)
-save(fig,'scp_rq3','Primary paired evidence labels; neither-positive does not establish non-execution.',dict(paired))
+# Exact-primary-archive subset: same rule, restricted to byte-identical selected archives.
+C2A=json.loads((ROOT/'data/manifests/c2a_primary_archive.json').read_text())['rows']
+exact={r['canonical_upstream'] for r in C2A if r['state']=='C2A_EXACT'}
+paired_exact=Counter()
+for p in projects:
+    cid=p['canonical_upstream']
+    if cid not in exact: continue
+    a=lookup[(cid,'debian')]; b=lookup[(cid,'fedora')]
+    if a not in usable or b not in usable: continue
+    paired_exact[('both' if a==positive and b==positive else 'Debian only' if a==positive else 'Fedora only' if b==positive else 'neither')]+=1
+RESULTS=json.loads((ROOT/'results/authoritative/scientific_results_primary.json').read_text())
+rq3,c2a=RESULTS['rq3'],RESULTS['c2a']
+assert sum(paired_exact.values())==c2a['strict_exact_primary_artifact_projects']==37
+assert paired_exact['Debian only']+paired_exact['Fedora only']==c2a['directional_discordance_count']
+fig,axes=plt.subplots(1,2,figsize=(7.1,3.4),layout='constrained')
+panels=[(axes[0],paired,'Same version',rq3['discordance_project_bootstrap_ci'],rq3['paired_difference_project_bootstrap_ci'],
+         rq3['paired_positive_prevalence_difference_fedora_minus_debian']),
+        (axes[1],paired_exact,'Identical selected archive',c2a['discordance_project_bootstrap_ci'],c2a['paired_difference_project_bootstrap_ci'],
+         c2a['paired_positive_prevalence_difference_fedora_minus_debian'])]
+for ax,counts,title,dci,pci,diff in panels:
+    n=sum(counts.values())
+    cells=[[counts['both'],counts['Debian only']],[counts['Fedora only'],counts['neither']]]
+    shade=[['#D9D9D9','#F2C9A8'],['#F2C9A8','#D9D9D9']]
+    for r in range(2):
+        for c in range(2):
+            ax.add_patch(plt.Rectangle((c,1-r),1,1,facecolor=shade[r][c],edgecolor='white',linewidth=2,
+                                       hatch='' if r==c else '//'))
+            ax.text(c+.5,1.5-r,str(cells[r][c]),ha='center',va='center',fontsize=17,fontweight='bold',color='#18232D')
+    ax.set(xlim=(0,2),ylim=(0,2),xticks=[.5,1.5],xticklabels=['positive','not positive'],
+           yticks=[1.5,.5],yticklabels=['positive','not\npositive'],aspect='equal')
+    ax.set_xlabel('Fedora log',fontsize=11); ax.set_ylabel('Debian log',fontsize=11)
+    ax.xaxis.set_label_position('top'); ax.xaxis.tick_top(); ax.tick_params(length=0,labelsize=11)
+    for s in ax.spines.values(): s.set_visible(False)
+    disc=counts['Debian only']+counts['Fedora only']
+    ax.set_title(f'{title} (n={n})',fontsize=11.5,pad=4,loc='center',y=-.14)
+    m=lambda v,sign='': f'{v:{sign}.1f}'.replace('-','\u2212')
+    ax.text(1,-.5,f'Discordant {disc}/{n} ({100*disc/n:.1f}%; 95% CI {100*dci[0]:.1f}–{100*dci[1]:.1f})\n'
+                    f'Fedora \u2212 Debian {m(100*diff,"+")} pts ({m(100*pci[0])} to {m(100*pci[1])})',
+            ha='center',va='top',fontsize=10.5,color='#18232D')
+save(fig,'scp_rq3','Primary paired evidence labels as 2x2 matrices for strict same-version and identical-archive pairs; hatched cells are directional disagreements; intervals are project-bootstrap 95%. Neither-positive does not establish non-execution.',
+     {'same_version':dict(paired),'identical_archive':dict(paired_exact)})
+manifest['sources']['data/manifests/c2a_primary_archive.json']=hashlib.sha256((ROOT/'data/manifests/c2a_primary_archive.json').read_bytes()).hexdigest()
+manifest['sources']['results/authoritative/scientific_results_primary.json']=hashlib.sha256((ROOT/'results/authoritative/scientific_results_primary.json').read_bytes()).hexdigest()
 manifest['sources']['data/manifests/sample_revision.json']=hashlib.sha256((ROOT/'data/manifests/sample_revision.json').read_bytes()).hexdigest()
 (OUT/'scp_figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

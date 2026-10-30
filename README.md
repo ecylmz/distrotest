@@ -1,6 +1,6 @@
 # Can Official Build Records Reveal Evidence of Package Test Execution?
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23288389.svg)](https://doi.org/10.5281/zenodo.23288389)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21914963.svg)](https://doi.org/10.5281/zenodo.21914963)
 
 ## Overview
 
@@ -82,7 +82,7 @@ The main analysis writes:
 
 ## Reproducing the revised figures
 
-The authoritative typed values and frozen primary labels supply the four quantitative manuscript figures. Rendering preserves the original analysis. With the pinned plotting dependency:
+The authoritative typed values, frozen primary labels, frozen sample, primary-archive identities, and primary results supply the four quantitative manuscript figures. Figure 5 shows the paired positive-evidence states as 2×2 matrices for the strict same-version cohort and its identical-archive subset, with the project-bootstrap intervals from the primary results. Rendering preserves the original analysis. With the pinned plotting dependency:
 
 ```bash
 uv run --with matplotlib==3.10.6 python scripts/analyze/render_figures.py
@@ -110,6 +110,10 @@ This repository directly distributes normalized package-index metadata, frozen s
 
 Raw upstream archives, extracted third-party source trees, raw build records, and normalized build logs are intentionally not redistributed. The manifests retain the official locations, exact package/build identities, timestamps, and SHA-256 values needed to retrieve and verify them. This boundary avoids redistributing large provider-controlled artifacts and build records that can contain incidental personal identifiers.
 
+## Release v1.1.1
+
+v1.1.1 changes no data, label, or result file. It updates `scripts/analyze/render_figures.py` so that the release renders the figures of the revised manuscript: share labels on the U-coverage figure, and paired 2×2 matrices for the same-version and identical-archive cohorts in place of the earlier four-bar paired figure. It also carries the documentation corrections made after v1.1.0: the U source-representation proxy and the authority of corrected sample fields.
+
 ## Revision documentation (v1.1.0)
 
 This release documents all 62 JSON/CSV data files in a generated catalogue and supplies the complete paired-disagreement codebook, enriched audit records, historical U-denominator sensitivity, and record-date diagnostics. It preserves the frozen source observations, primary and sensitivity labels, and authoritative numerical results from v1.0.0. A separately versioned token-checker exclusion rejects explicit zero-success counts without changing the retained 194 candidate-set decisions; v1.0 behavior and outputs remain available. To regenerate the structural catalogue:
@@ -132,6 +136,6 @@ The official-date metadata can be recollected with `scripts/collect/collect_buil
 
 ## Citation
 
-The v1.1.0 replication release is archived under version-specific DOI [10.5281/zenodo.23288389](https://doi.org/10.5281/zenodo.23288389). Cite that DOI for the revision artifacts.
+Each release is archived on Zenodo under its own version-specific DOI, listed on the record of the concept DOI below. The v1.1.0 release is archived under [10.5281/zenodo.23288389](https://doi.org/10.5281/zenodo.23288389); cite the version-specific DOI of the release you use.
 
 The archival series uses concept DOI [10.5281/zenodo.21914963](https://doi.org/10.5281/zenodo.21914963), which resolves to its latest version. For immutable version citations, use the version-specific record. The earlier v1.0.0 package remains archived under DOI [10.5281/zenodo.21914964](https://doi.org/10.5281/zenodo.21914964). That earlier DOI identifies the v1.0.0 artifacts. Citation information for the article will be added after publication.
