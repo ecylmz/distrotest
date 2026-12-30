@@ -54,6 +54,8 @@ PURPOSES.update({
 'u_validation_manifest.json': ('U validation case identities and input hashes.', 'Frozen manifest for automated U checks.'),
 'validation_implementation_freeze.json': ('Independent-validation implementation identities and hashes.', 'Code inventory frozen for the automated validation exercise.'),
 'validation_outputs_freeze.json': ('Validation-output identities and hashes.', 'Content-hash inventory after completed validation.'),
+'p_label_review.csv': ('Recipe-level review of the P labels: the 31 observations whose label would change, with the recipe text and the reason.', 'Unblinded comparison of all 400 recipes with their primary P labels after the analysis. Step A holds 25 changes and step B six stricter Fedora changes; primary labels are preserved.'),
+'p_label_sensitivity.json': ('RQ2 estimates with the primary P labels and with the reviewed labels.', 'scripts/analyze/p_label_sensitivity.py: same design weights, bootstrap, and seeds as the primary analysis.'),
 'scientific_results_primary.json': ('Authoritative primary RQ1/RQ2/RQ3 estimates, intervals, and archive subset results.', 'scripts/analyze/reproduce_results.py from frozen corrected-frame sample and primary U/P/L observations.'),
 'scientific_results_posthoc_l_sensitivity.json': ('Authoritative secondary generic-L sensitivity estimates.', 'Same analysis pipeline with the separate opt-in sensitivity labels.'),
  'typed_results.json': ('Typed reported values with numerator, denominator, interval method, and weighting fields.', 'Typed reporting extraction from authoritative primary and sensitivity analysis.'),

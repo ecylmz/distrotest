@@ -320,6 +320,22 @@ Created by: Stable-hash positive/no-positive selections, all zero cases, and cap
 
 Structure: `object: automatic_labels_sha256, created_at, namespace, new_family_cap, newly_encountered_evidence_families, phase0_evidence_families, records`. Full observed field types are in `DATA_SCHEMA.json`.
 
+## `data/validation/p_label_review.csv`
+
+Recipe-level review of the P labels: the 31 observations whose label would change, with the recipe text and the reason.
+
+Created by: Unblinded comparison of all 400 recipes with their primary P labels after the analysis. Step A holds 25 changes and step B six stricter Fedora changes; primary labels are preserved.
+
+Structure: `CSV (31 rows): distribution, canonical_upstream, primary_labels, reviewed_category, step, recipe_text, reason`. Full observed field types are in `DATA_SCHEMA.json`.
+
+## `data/validation/p_label_sensitivity.json`
+
+RQ2 estimates with the primary P labels and with the reviewed labels.
+
+Created by: scripts/analyze/p_label_sensitivity.py: same design weights, bootstrap, and seeds as the primary analysis.
+
+Structure: `object: review_sha256, bootstrap_seed_base, rows`. Full observed field types are in `DATA_SCHEMA.json`.
+
 ## `data/validation/production_comparison_provenance.json`
 
 Provenance of classifier outputs used for validation comparisons.

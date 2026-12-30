@@ -1,0 +1,32 @@
+distribution,canonical_upstream,primary_labels,reviewed_category,step,recipe_text,reason
+debian,github.com/icecc/icecream,P_TEST_DECLARED,disabled,A,.PHONY: override_dh_auto_test,"The target has no recipe line, so the helper test step is suppressed; the rule matched the target name."
+debian,invent.kde.org/libraries/libqaccessibilityclient,P_TEST_DECLARED,disabled,A,.PHONY: override_dh_auto_test,"The target has no recipe line, so the helper test step is suppressed; the rule matched the target name."
+debian,github.com/coin-or/coinutils,P_TEST_DECLARED,none,A,override_dh_auto_test-indep: (empty body),Only the architecture-independent step is overridden and its body is empty; the rule matched the target name.
+debian,pypi.python.org/pypi/logzero,P_DOWNSTREAM_TEST_COMMAND_ADDED+P_TEST_DECLARED+P_TEST_RELOCATED_OR_EMBEDDED,none,A,rm -rf $(CURDIR)/.pytest_cache,The rule matched the name of a deleted cache directory.
+debian,metacpan.org/release/sub-infix,P_TEST_FILTERED_OR_SUBSETTED,none,A,deps-test = libtest-fatal-perl,"A dependency variable, not a test filter."
+debian,metacpan.org/release/types-uuid,P_TEST_FILTERED_OR_SUBSETTED,none,A,deps-test = liburi-perl,"A dependency variable, not a test filter."
+debian,github.com/bhb/test_construct,P_TEST_FILTERED_OR_SUBSETTED,none,A,#export DH_RUBY_IGNORE_TESTS=all,"A commented template line, not a test filter."
+debian,github.com/samg/diffy,P_TEST_FILTERED_OR_SUBSETTED,none,A,#export DH_RUBY_IGNORE_TESTS=all,"A commented template line, not a test filter."
+debian,github.com/zenchild/gssapi,P_TEST_FILTERED_OR_SUBSETTED,none,A,#export DH_RUBY_IGNORE_TESTS=all,"A commented template line, not a test filter."
+debian,github.com/rack/rack-test,P_TEST_FILTERED_OR_SUBSETTED,none,A,dh_installchangelogs -k History.md,An option of an unrelated command.
+debian,skamphausen.de/cgi-bin/ska/cdargs,P_TEST_FILTERED_OR_SUBSETTED,none,A,dh_compress --exclude=cdargs-bash,An option of an unrelated command.
+debian,github.com/lukecyca/pyzabbix,P_TEST_FILTERED_OR_SUBSETTED,none,A,export PYBUILD_BEFORE_TEST=cp -r {dir}/tests {build_dir}/,Helper configuration without an explicit test hook or filter.
+fedora,github.com/zsh-users/zsh-syntax-highlighting,P_TEST_DECLARED,disabled,A,%check: #make test,All commands are commented out.
+fedora,xiph.org/oggz,P_TEST_DECLARED,disabled,A,%check: #make check,All commands are commented out.
+fedora,nongnu.org/texi2html,P_TEST_DECLARED+P_TEST_FILTERED_OR_SUBSETTED,disabled,A,%check: #make check,All commands are commented out.
+fedora,github.com/lukecyca/pyzabbix,P_TEST_DECLARED,none,A,%check: # There are no runnable tests,The section contains only a comment.
+fedora,github.com/matthewdeanmartin/terminaltables3,P_TEST_DECLARED,disabled,A,%bcond tests 0,The test command is behind a condition that is off by default.
+fedora,github.com/mrunalp/fileutils,P_TEST_DECLARED,disabled,A,%bcond_with check,The test command is behind a condition that is off by default.
+fedora,github.com/pimutils/khal,P_TEST_DECLARED+P_TEST_EXPLICITLY_DISABLED,disabled,A,%bcond_with tests,The test command is behind a condition that is off by default.
+fedora,github.com/rocm/rocsparse,P_TEST_DECLARED+P_TEST_EXPLICITLY_DISABLED,disabled,A,%bcond_with test,The test command is behind a condition that is off by default.
+fedora,github.com/google/guava,P_TEST_DECLARED+P_TEST_RELOCATED_OR_EMBEDDED,disabled,A,%mvn_build -j -s -f,Option -f skips test compilation and execution.
+fedora,github.com/jboss-logging/jboss-logging-tools,P_TEST_DECLARED+P_TEST_RELOCATED_OR_EMBEDDED,disabled,A,%mvn_build -f -j,Option -f skips test compilation and execution.
+fedora,github.com/blitzpp/blitz,P_UNRESOLVED,declared,A,%check: ctest -V,The recipe is present and calls a test runner; the primary label records it as unavailable.
+fedora,hackage.haskell.org/package/uri-encode,P_TEST_FILTERED_OR_SUBSETTED,none,A,dos2unix -k -n,An option of an unrelated command.
+fedora,github.com/jtheoof/swappy,P_TEST_FILTERED_OR_SUBSETTED,none,A,%gpgverify -k 2 -s 1 -d 0,An option of an unrelated command.
+fedora,wiki.gnome.org/apps/soundjuicer,P_TEST_DECLARED,none,B,%check: appstream-util validate-relax; desktop-file-validate,Metadata validation only.
+fedora,djoffe.com/gnukem,P_TEST_DECLARED,none,B,%check: desktop-file-validate; appstream-util validate-relax,Metadata validation only.
+fedora,sourcefoundry.org/hack,P_TEST_DECLARED,none,B,%check: %fontcheck,Font metadata validation only.
+fedora,github.com/ppolewicz/logfury,P_TEST_DECLARED,none,B,%check: %pyproject_check_import,Import check only.
+fedora,github.com/remko/pycotap,P_TEST_DECLARED,none,B,%check: %pyproject_check_import,Import check only.
+fedora,github.com/jbardin/scp.py,P_TEST_DECLARED,none,B,%check: %pyproject_check_import,Import check only.

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -38,3 +40,18 @@ def test_retained_validation_certificates_have_expected_scope() -> None:
     l_check = json.loads((validation / "l_sensitivity_production_vs_independent.json").read_text())
     assert l_check["corpus_count"] == 194
     assert l_check["generic_rule_positive_count"] == l_check["generic_rule_independently_confirmed"] == 1
+
+
+def test_p_label_review_matches_primary_labels_and_sensitivity() -> None:
+    review_path = ROOT / "data/validation/p_label_review.csv"
+    rows = list(csv.DictReader(review_path.open(newline="")))
+    assert [sum(row["step"] == step for row in rows) for step in "AB"] == [25, 6]
+    labels = json.loads((ROOT / "data/derived/automatic_upl_labels_primary.json").read_text())
+    primary = {(row["canonical_upstream"], row["distribution"]): "+".join(sorted(row["labels"])) for row in labels["p"]}
+    assert all(primary[row["canonical_upstream"], row["distribution"]] == row["primary_labels"] for row in rows)
+    sensitivity = json.loads((ROOT / "data/validation/p_label_sensitivity.json").read_text())
+    assert sensitivity["review_sha256"] == hashlib.sha256(review_path.read_bytes()).hexdigest()
+    difference = {(row["scenario"], row["distribution"]): round(100 * row["difference"], 1) for row in sensitivity["rows"]}
+    assert difference["primary", "fedora"] == 73.1
+    assert difference["reviewed", "fedora"] == 80.3
+    assert difference["reviewed", "debian"] == 17.9

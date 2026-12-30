@@ -110,6 +110,14 @@ This repository directly distributes normalized package-index metadata, frozen s
 
 Raw upstream archives, extracted third-party source trees, raw build records, and normalized build logs are intentionally not redistributed. The manifests retain the official locations, exact package/build identities, timestamps, and SHA-256 values needed to retrieve and verify them. This boundary avoids redistributing large provider-controlled artifacts and build records that can contain incidental personal identifiers.
 
+## Release v1.1.2
+
+v1.1.2 changes no primary data, label, or result file. It adds the review of the packaging-intent (P) labels reported in Supplementary Methods S4 of the article: `data/validation/p_label_review.csv` lists the 31 observations whose label would change, with the recipe text and the reason, and `data/validation/p_label_sensitivity.json` holds RQ2 with these changes. The review was made after the analysis and was not blinded, so it serves as a sensitivity analysis. To regenerate the estimates:
+
+```bash
+uv run python scripts/analyze/p_label_sensitivity.py
+```
+
 ## Release v1.1.1
 
 v1.1.1 changes no data, label, or result file. It updates `scripts/analyze/render_figures.py` so that the release renders the figures of the revised manuscript: share labels on the U-coverage figure, and paired 2×2 matrices for the same-version and identical-archive cohorts in place of the earlier four-bar paired figure. It also carries the documentation corrections made after v1.1.0: the U source-representation proxy and the authority of corrected sample fields.

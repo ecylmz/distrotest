@@ -3212,6 +3212,103 @@
       }
     },
     {
+      "path": "data/validation/p_label_review.csv",
+      "purpose": "Recipe-level review of the P labels: the 31 observations whose label would change, with the recipe text and the reason.",
+      "creation": "Unblinded comparison of all 400 recipes with their primary P labels after the analysis. Step A holds 25 changes and step B six stricter Fedora changes; primary labels are preserved.",
+      "structure": "CSV (31 rows): distribution, canonical_upstream, primary_labels, reviewed_category, step, recipe_text, reason",
+      "observed_field_types": {
+        "distribution": [
+          "string"
+        ],
+        "canonical_upstream": [
+          "string"
+        ],
+        "primary_labels": [
+          "string"
+        ],
+        "reviewed_category": [
+          "string"
+        ],
+        "step": [
+          "string"
+        ],
+        "recipe_text": [
+          "string"
+        ],
+        "reason": [
+          "string"
+        ]
+      }
+    },
+    {
+      "path": "data/validation/p_label_sensitivity.json",
+      "purpose": "RQ2 estimates with the primary P labels and with the reviewed labels.",
+      "creation": "scripts/analyze/p_label_sensitivity.py: same design weights, bootstrap, and seeds as the primary analysis.",
+      "structure": "object: review_sha256, bootstrap_seed_base, rows",
+      "observed_field_types": {
+        "$": [
+          "object"
+        ],
+        "$.bootstrap_seed_base": [
+          "integer"
+        ],
+        "$.review_sha256": [
+          "string"
+        ],
+        "$.rows": [
+          "array"
+        ],
+        "$.rows[]": [
+          "object"
+        ],
+        "$.rows[].declared": [
+          "object"
+        ],
+        "$.rows[].declared.positive": [
+          "integer"
+        ],
+        "$.rows[].declared.recipes": [
+          "integer"
+        ],
+        "$.rows[].declared.usable": [
+          "integer"
+        ],
+        "$.rows[].declared.weighted": [
+          "number"
+        ],
+        "$.rows[].difference": [
+          "number"
+        ],
+        "$.rows[].difference_ci95": [
+          "array"
+        ],
+        "$.rows[].difference_ci95[]": [
+          "number"
+        ],
+        "$.rows[].distribution": [
+          "string"
+        ],
+        "$.rows[].none": [
+          "object"
+        ],
+        "$.rows[].none.positive": [
+          "integer"
+        ],
+        "$.rows[].none.recipes": [
+          "integer"
+        ],
+        "$.rows[].none.usable": [
+          "integer"
+        ],
+        "$.rows[].none.weighted": [
+          "number"
+        ],
+        "$.rows[].scenario": [
+          "string"
+        ]
+      }
+    },
+    {
       "path": "data/validation/production_comparison_provenance.json",
       "purpose": "Provenance of classifier outputs used for validation comparisons.",
       "creation": "Explicit production-input identity and hash inventory.",

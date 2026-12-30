@@ -1,0 +1,132 @@
+{
+ "review_sha256": "06943ef8a0d37c9519f8e76dac141f1aa3e35c2757772c39909562e77c3bc284",
+ "bootstrap_seed_base": 20260811,
+ "rows": [
+  {
+   "distribution": "debian",
+   "scenario": "primary",
+   "declared": {
+    "recipes": 19,
+    "positive": 3,
+    "usable": 11,
+    "weighted": 0.3043280253776815
+   },
+   "none": {
+    "recipes": 147,
+    "positive": 16,
+    "usable": 47,
+    "weighted": 0.2759077332458793
+   },
+   "difference": 0.028420292131802194,
+   "difference_ci95": [
+    -0.332638461936245,
+    0.4608477622829405
+   ]
+  },
+  {
+   "distribution": "fedora",
+   "scenario": "primary",
+   "declared": {
+    "recipes": 160,
+    "positive": 66,
+    "usable": 84,
+    "weighted": 0.7308079650504588
+   },
+   "none": {
+    "recipes": 36,
+    "positive": 0,
+    "usable": 33,
+    "weighted": 0.0
+   },
+   "difference": 0.7308079650504588,
+   "difference_ci95": [
+    0.5959985872589406,
+    0.8581195463586928
+   ]
+  },
+  {
+   "distribution": "debian",
+   "scenario": "reviewed",
+   "declared": {
+    "recipes": 15,
+    "positive": 3,
+    "usable": 8,
+    "weighted": 0.43745908485518864
+   },
+   "none": {
+    "recipes": 157,
+    "positive": 16,
+    "usable": 49,
+    "weighted": 0.25811174499120376
+   },
+   "difference": 0.17934733986398488,
+   "difference_ci95": [
+    -0.28580897966048513,
+    0.641470887367334
+   ]
+  },
+  {
+   "distribution": "fedora",
+   "scenario": "reviewed",
+   "declared": {
+    "recipes": 151,
+    "positive": 66,
+    "usable": 78,
+    "weighted": 0.8028480666566628
+   },
+   "none": {
+    "recipes": 39,
+    "positive": 0,
+    "usable": 35,
+    "weighted": 0.0
+   },
+   "difference": 0.8028480666566628,
+   "difference_ci95": [
+    0.6738621213421327,
+    0.920862990732867
+   ]
+  },
+  {
+   "distribution": "debian",
+   "scenario": "reviewed_strict",
+   "declared": {
+    "recipes": 15,
+    "positive": 3,
+    "usable": 8,
+    "weighted": 0.43745908485518864
+   },
+   "none": {
+    "recipes": 157,
+    "positive": 16,
+    "usable": 49,
+    "weighted": 0.25811174499120376
+   },
+   "difference": 0.17934733986398488,
+   "difference_ci95": [
+    -0.28580897966048513,
+    0.641470887367334
+   ]
+  },
+  {
+   "distribution": "fedora",
+   "scenario": "reviewed_strict",
+   "declared": {
+    "recipes": 145,
+    "positive": 66,
+    "usable": 76,
+    "weighted": 0.8143241890629918
+   },
+   "none": {
+    "recipes": 45,
+    "positive": 0,
+    "usable": 37,
+    "weighted": 0.0
+   },
+   "difference": 0.8143241890629918,
+   "difference_ci95": [
+    0.6835628820308288,
+    0.9320560893887828
+   ]
+  }
+ ]
+}
